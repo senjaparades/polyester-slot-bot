@@ -1,0 +1,13 @@
+# Secrets — never commit these.
+secrets.ps1
+proxy.env
+*.env
+
+# Build outputs and backups.
+polyester-slot-bot-linux
+polyester-slot-bot-linux.bak-*
+polyester-slot-bot.exe
+pnltrack
+
+# Runtime logs and data.
+*.log

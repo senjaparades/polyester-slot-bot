@@ -1,0 +1,8 @@
+*.test
+coverage.out
+.sdk-coverage/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
