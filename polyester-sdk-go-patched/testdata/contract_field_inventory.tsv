@@ -1,0 +1,503 @@
+# Every field of the request and reply messages public contracts 1945423c
+# and 5c2119f added or changed, and of the messages nested in their new
+# replies, of the lifecycle flow views, and of the balance read, profit and
+# loss, trigger cancel-all, activity actor, item and details, and index
+# price candle messages, and of the internal transfer batch abandon request
+# and reply. A guard test walks these messages and fails when a field is missing
+# here or listed but gone, so no field of them is dropped by accident.
+#
+# covered: the SDK parameter (request) or model field (reply) that carries it.
+# omitted: not exposed, with the reason.
+#
+# field	class	SDK name or reason
+auth.v1.AuthErrorDetail.code	covered	errors.APIError.Code
+auth.v1.AuthErrorDetail.message	covered	errors.APIError.Msg
+auth.v1.AuthErrorDetail.retry_after	covered	errors.APIError.RetryAt
+chain.lifecycle.v1.AssetIds.unified_asset_id	covered	models.LifecycleFlowSummary.UnifiedAssetID, models.LifecycleRequestFee.UnifiedAssetID
+chain.lifecycle.v1.AssetIds.zipped_asset_id	covered	models.LifecycleFlowSummary.ZippedAssetID, models.LifecycleRequestFee.ZippedAssetID
+chain.lifecycle.v1.FlowSummaryProgressView.approve_count	covered	models.LifecycleFlowProgress.ApproveCount
+chain.lifecycle.v1.FlowSummaryProgressView.current_confirmations	covered	models.LifecycleFlowProgress.CurrentConfirmations
+chain.lifecycle.v1.FlowSummaryProgressView.current_step_expected_duration_ms	covered	models.LifecycleFlowProgress.CurrentStepExpectedDurationMs
+chain.lifecycle.v1.FlowSummaryProgressView.current_step_started_at_unix_ms	covered	models.LifecycleFlowProgress.CurrentStepStartedAt
+chain.lifecycle.v1.FlowSummaryProgressView.reject_count	covered	models.LifecycleFlowProgress.RejectCount
+chain.lifecycle.v1.FlowSummaryProgressView.required_approvals	covered	models.LifecycleFlowProgress.RequiredApprovals
+chain.lifecycle.v1.FlowSummaryProgressView.required_confirmations	covered	models.LifecycleFlowProgress.RequiredConfirmations
+chain.lifecycle.v1.FlowSummaryProgressView.required_rejections	covered	models.LifecycleFlowProgress.RequiredRejections
+chain.lifecycle.v1.FlowSummaryProgressView.validator_count	covered	models.LifecycleFlowProgress.ValidatorCount
+chain.lifecycle.v1.FlowSummaryView.amount_e18	covered	models.LifecycleFlowSummary.Amount
+chain.lifecycle.v1.FlowSummaryView.asset_ids	covered	models.LifecycleFlowSummary.ZippedAssetID, UnifiedAssetID
+chain.lifecycle.v1.FlowSummaryView.current_progress	covered	models.LifecycleFlowSummary.CurrentProgress
+chain.lifecycle.v1.FlowSummaryView.current_step	covered	models.LifecycleFlowSummary.LatestStep
+chain.lifecycle.v1.FlowSummaryView.current_step_sequence	covered	models.LifecycleFlowSummary.CurrentStepSequence
+chain.lifecycle.v1.FlowSummaryView.destination_address	covered	models.LifecycleFlowSummary.DestinationAddress
+chain.lifecycle.v1.FlowSummaryView.destination_domain	covered	models.LifecycleFlowSummary.DestinationDomain
+chain.lifecycle.v1.FlowSummaryView.estimated_completion_unix_ms	covered	models.LifecycleFlowSummary.EstimatedCompletionAt
+chain.lifecycle.v1.FlowSummaryView.flow_id	covered	models.LifecycleFlowSummary.IntentID
+chain.lifecycle.v1.FlowSummaryView.flow_kind	covered	models.LifecycleFlowSummary.FlowKind
+chain.lifecycle.v1.FlowSummaryView.is_delayed	covered	models.LifecycleFlowSummary.IsDelayed
+chain.lifecycle.v1.FlowSummaryView.is_open	covered	models.LifecycleFlowSummary.IsOpen
+chain.lifecycle.v1.FlowSummaryView.is_terminal	covered	models.LifecycleFlowSummary.IsTerminal
+chain.lifecycle.v1.FlowSummaryView.last_activity_at_unix_ms	covered	models.LifecycleFlowSummary.LastActivityAt
+chain.lifecycle.v1.FlowSummaryView.latest_lifecycle_source	omitted	which internal service (relayer, Polyester Chain indexer, executor, ledger, lifecycle) observed the latest activity: server provenance, not flow state; LatestStep, the timeline and the times say where the flow is
+chain.lifecycle.v1.FlowSummaryView.latest_tx_ref	covered	models.LifecycleFlowSummary.LatestTxRef
+chain.lifecycle.v1.FlowSummaryView.lifecycle_reason	covered	models.LifecycleFlowSummary.LifecycleReason
+chain.lifecycle.v1.FlowSummaryView.participation	covered	models.LifecycleFlowSummary.Participation
+chain.lifecycle.v1.FlowSummaryView.polyester_chain_id	covered	models.LifecycleFlowSummary.PolyesterChainID
+chain.lifecycle.v1.FlowSummaryView.progress_timeline	covered	models.LifecycleFlowSummary.ProgressTimeline
+chain.lifecycle.v1.FlowSummaryView.request_fee	covered	models.LifecycleFlowSummary.RequestFee
+chain.lifecycle.v1.FlowSummaryView.smart_account_address	covered	models.LifecycleFlowSummary.SmartAccountAddress
+chain.lifecycle.v1.FlowSummaryView.source_address	covered	models.LifecycleFlowSummary.SourceAddress
+chain.lifecycle.v1.FlowSummaryView.source_domain	covered	models.LifecycleFlowSummary.SourceDomain
+chain.lifecycle.v1.FlowSummaryView.source_tx_hash	covered	models.LifecycleFlowSummary.SourceTxHash
+chain.lifecycle.v1.FlowSummaryView.started_at_unix_ms	covered	models.LifecycleFlowSummary.StartedAt
+chain.lifecycle.v1.FlowSummaryView.terminal_at_unix_ms	covered	models.LifecycleFlowSummary.TerminalAt
+chain.lifecycle.v1.FlowSummaryView.tx_occurrence_index	covered	models.LifecycleFlowSummary.TxOccurrenceIndex
+chain.lifecycle.v1.FlowSummaryView.updated_at_unix_ms	covered	models.LifecycleFlowSummary.UpdatedAt
+chain.lifecycle.v1.FlowSummaryView.zipper_reason	covered	models.LifecycleFlowSummary.ZipperReason
+chain.lifecycle.v1.FlowTimelineItemView.expected_duration_ms	covered	models.LifecycleFlowTimelineItem.ExpectedDurationMs
+chain.lifecycle.v1.FlowTimelineItemView.sequence	covered	models.LifecycleFlowTimelineItem.Sequence
+chain.lifecycle.v1.FlowTimelineItemView.status	covered	models.LifecycleFlowTimelineItem.Status
+chain.lifecycle.v1.FlowTimelineItemView.step	covered	models.LifecycleFlowTimelineItem.Step
+chain.lifecycle.v1.FlowTxMatchView.amount_e18	covered	models.LifecycleFlowSummary.Amount
+chain.lifecycle.v1.FlowTxMatchView.asset_ids	covered	models.LifecycleFlowSummary.ZippedAssetID, UnifiedAssetID
+chain.lifecycle.v1.FlowTxMatchView.current_step	covered	models.LifecycleFlowSummary.LatestStep
+chain.lifecycle.v1.FlowTxMatchView.destination_address	covered	models.LifecycleFlowSummary.DestinationAddress
+chain.lifecycle.v1.FlowTxMatchView.destination_domain	covered	models.LifecycleFlowSummary.DestinationDomain
+chain.lifecycle.v1.FlowTxMatchView.flow_id	covered	models.LifecycleFlowSummary.IntentID
+chain.lifecycle.v1.FlowTxMatchView.flow_kind	covered	models.LifecycleFlowSummary.FlowKind
+chain.lifecycle.v1.FlowTxMatchView.is_open	covered	models.LifecycleFlowSummary.IsOpen
+chain.lifecycle.v1.FlowTxMatchView.is_terminal	covered	models.LifecycleFlowSummary.IsTerminal
+chain.lifecycle.v1.FlowTxMatchView.last_activity_at_unix_ms	covered	models.LifecycleFlowSummary.LastActivityAt
+chain.lifecycle.v1.FlowTxMatchView.latest_tx_ref	covered	models.LifecycleFlowSummary.LatestTxRef
+chain.lifecycle.v1.FlowTxMatchView.lifecycle_reason	covered	models.LifecycleFlowSummary.LifecycleReason
+chain.lifecycle.v1.FlowTxMatchView.polyester_chain_id	covered	models.LifecycleFlowSummary.PolyesterChainID
+chain.lifecycle.v1.FlowTxMatchView.smart_account_address	covered	models.LifecycleFlowSummary.SmartAccountAddress
+chain.lifecycle.v1.FlowTxMatchView.source_address	covered	models.LifecycleFlowSummary.SourceAddress
+chain.lifecycle.v1.FlowTxMatchView.source_domain	covered	models.LifecycleFlowSummary.SourceDomain
+chain.lifecycle.v1.FlowTxMatchView.source_tx_hash	covered	models.LifecycleFlowSummary.SourceTxHash
+chain.lifecycle.v1.FlowTxMatchView.tx_occurrence_index	covered	models.LifecycleFlowSummary.TxOccurrenceIndex
+chain.lifecycle.v1.FlowTxMatchView.zipper_reason	covered	models.LifecycleFlowSummary.ZipperReason
+chain.lifecycle.v1.GetAccountFlowRequest.flow_id	covered	Lifecycle.GetAccountFlow flowID
+chain.lifecycle.v1.GetAccountFlowRequest.subaccount_id	covered	Lifecycle.GetAccountFlow account, subAccountID
+chain.lifecycle.v1.GetAccountFlowResponse.flow	covered	models.LifecycleFlowSummary (the flow's summary; detail steps are not modelled, as for GetFlow)
+chain.lifecycle.v1.ListAccountFlowsRequest.flow_kind	covered	ListAccountFlowsParams.FlowKind
+chain.lifecycle.v1.ListAccountFlowsRequest.flow_state	covered	ListAccountFlowsParams.FlowState
+chain.lifecycle.v1.ListAccountFlowsRequest.limit	covered	ListAccountFlowsParams.Limit
+chain.lifecycle.v1.ListAccountFlowsRequest.order_by	covered	ListAccountFlowsParams.OrderBy
+chain.lifecycle.v1.ListAccountFlowsRequest.page_token	covered	ListAccountFlowsParams.PageToken
+chain.lifecycle.v1.ListAccountFlowsRequest.participation	covered	ListAccountFlowsParams.Participation
+chain.lifecycle.v1.ListAccountFlowsRequest.polyester_chain_ids	covered	ListAccountFlowsParams.PolyesterChainIDs
+chain.lifecycle.v1.ListAccountFlowsRequest.scope	covered	ListAccountFlowsParams.Scope
+chain.lifecycle.v1.ListAccountFlowsRequest.sort	covered	ListAccountFlowsParams.Reversed
+chain.lifecycle.v1.ListAccountFlowsRequest.subaccount_id	covered	ListAccountFlowsParams.Account, SubAccountID
+chain.lifecycle.v1.ListAccountFlowsRequest.tx_ref	covered	ListAccountFlowsParams.TxRef
+chain.lifecycle.v1.ListAccountFlowsRequest.unified_asset_ids	covered	ListAccountFlowsParams.UnifiedAssetIDs
+chain.lifecycle.v1.ListAccountFlowsRequest.zipped_asset_ids	covered	ListAccountFlowsParams.ZippedAssetIDs
+chain.lifecycle.v1.ListAccountFlowsResponse.flows	covered	models.LifecycleFlowsList.Flows
+chain.lifecycle.v1.ListAccountFlowsResponse.next_page_token	covered	models.LifecycleFlowsList.NextPageToken
+chain.lifecycle.v1.RequestFee.amount_e18	covered	models.LifecycleRequestFee.Amount
+chain.lifecycle.v1.RequestFee.asset_ids	covered	models.LifecycleRequestFee.ZippedAssetID, UnifiedAssetID
+chain.lifecycle.v1.RequestFee.recipient_address	covered	models.LifecycleRequestFee.RecipientAddress
+chain.lifecycle.v1.RequestFee.status	covered	models.LifecycleRequestFee.Status
+ledger.read.v1.BalanceSeries.account_code	covered	models.BalanceHistorySeries.AccountCode
+ledger.read.v1.BalanceSeries.asset_id	covered	models.BalanceHistorySeries.AssetID
+ledger.read.v1.BalanceSeries.balance	covered	models.BalanceHistorySeries.Balance
+ledger.read.v1.CreateStatementExportRequest.asset_id	covered	CreateStatementExportOptions.AssetID
+ledger.read.v1.CreateStatementExportRequest.end_time	covered	CreateStatementExportOptions.EndTime
+ledger.read.v1.CreateStatementExportRequest.idempotency_key	covered	CreateStatementExportOptions.IdempotencyKey
+ledger.read.v1.CreateStatementExportRequest.start_time	covered	CreateStatementExportOptions.StartTime
+ledger.read.v1.CreateStatementExportRequest.subaccount_id	covered	CreateStatementExportOptions.Account, SubAccountID
+ledger.read.v1.CreateStatementExportRequest.type	covered	CreateStatementExportOptions.Type
+ledger.read.v1.CreateStatementExportResponse.export	covered	models.StatementExport
+ledger.read.v1.GetBalanceHistoryResponse.bucket	covered	models.BalanceHistory.Bucket
+ledger.read.v1.GetBalanceHistoryResponse.end_ts_sec	covered	models.BalanceHistory.EndTsSec
+ledger.read.v1.GetBalanceHistoryResponse.points	covered	models.BalanceHistory.Points
+ledger.read.v1.GetBalanceHistoryResponse.range	covered	models.BalanceHistory.Range
+ledger.read.v1.GetBalanceHistoryResponse.series	covered	models.BalanceHistory.Series
+ledger.read.v1.GetBalanceHistoryResponse.start_ts_sec	covered	models.BalanceHistory.StartTsSec
+ledger.read.v1.GetStatementExportRequest.export_id	covered	Statements.GetExport exportID
+ledger.read.v1.GetStatementExportResponse.export	covered	models.StatementExport
+ledger.read.v1.ListStatementExportsRequest.limit	covered	ListStatementExportsOptions.Limit
+ledger.read.v1.ListStatementExportsRequest.page_token	covered	ListStatementExportsOptions.PageToken
+ledger.read.v1.ListStatementExportsRequest.subaccount_id	covered	ListStatementExportsOptions.Account, SubAccountID
+ledger.read.v1.ListStatementExportsResponse.exports	covered	models.StatementExportsList.Exports
+ledger.read.v1.ListStatementExportsResponse.next_page_token	covered	models.StatementExportsList.NextPageToken
+ledger.read.v1.StatementExport.asset_id	covered	models.StatementExport.AssetID
+ledger.read.v1.StatementExport.bytes	covered	models.StatementExport.Bytes
+ledger.read.v1.StatementExport.complete_through	covered	models.StatementExport.CompleteThrough
+ledger.read.v1.StatementExport.created_at	covered	models.StatementExport.CreatedAt
+ledger.read.v1.StatementExport.end_time	covered	models.StatementExport.EndTime
+ledger.read.v1.StatementExport.expires_at	covered	models.StatementExport.ExpiresAt
+ledger.read.v1.StatementExport.export_id	covered	models.StatementExport.ExportID
+ledger.read.v1.StatementExport.failure_reason	covered	models.StatementExport.FailureReason
+ledger.read.v1.StatementExport.idempotency_key	covered	models.StatementExport.IdempotencyKey
+ledger.read.v1.StatementExport.movements	covered	models.StatementExport.Movements
+ledger.read.v1.StatementExport.ready_at	covered	models.StatementExport.ReadyAt
+ledger.read.v1.StatementExport.start_time	covered	models.StatementExport.StartTime
+ledger.read.v1.StatementExport.status	covered	models.StatementExport.Status
+ledger.read.v1.StatementExport.subaccount_id	covered	models.StatementExport.SubaccountID
+ledger.read.v1.StatementExport.type	covered	models.StatementExport.Type
+ledger.read.v1.StatementExport.history_available_from	covered	models.StatementExport.HistoryAvailableFrom
+ledger.read.v1.ErrorDetail.code	covered	errors.APIError.Code
+ledger.read.v1.ErrorDetail.history_available_from	covered	errors.APIError.HistoryAvailableFrom
+orderbook.v1.GetOrderBookRequest.depth	covered	Orderbook.Get depth, sent as given (0 for the default 50)
+orderbook.v1.GetOrderBookRequest.symbol_id	covered	Orderbook.Get symbol, resolved through the spot catalog
+orderbook.v1.GetOrderBookResponse.asks	covered	models.OrderbookData.Asks
+orderbook.v1.GetOrderBookResponse.available	covered	models.OrderbookData.Available
+orderbook.v1.GetOrderBookResponse.bids	covered	models.OrderbookData.Bids
+orderbook.v1.GetOrderBookResponse.book_epoch	covered	models.OrderbookData.BookEpoch
+orderbook.v1.GetOrderBookResponse.book_seq	covered	models.OrderbookData.BookSeq
+orderbook.v1.GetOrderBookResponse.depth	covered	models.OrderbookData.Depth
+orderbook.v1.GetOrderBookResponse.symbol_id	covered	models.OrderbookData.Symbol (the symbol the caller asked for)
+orderbook.v1.GetOrderBookResponse.ts	covered	models.OrderbookData.Ts (nil when the reply has none)
+orders.v1.ErrorDetail.cause_code	covered	errors.LadderLevelCause.CauseCode
+orders.v1.ErrorDetail.code	covered	errors.APIError.Code, errors.ValidationError.Code, errors.RateLimitError.Code
+orders.v1.ErrorDetail.existing_order_id	covered	errors.APIError.ExistingOrderID
+orders.v1.ErrorDetail.level_index	covered	errors.LadderLevelCause.LevelIndex
+orders.v1.ErrorDetail.rate_limit	covered	errors.RateLimitError.Detail
+orders.v1.ErrorDetail.violations	covered	errors.ValidationError.Violations
+transfer.v1.BatchCreateInternalTransfersRequest.idempotency_key	covered	InternalTransfers.CreateBatch idempotencyKey
+transfer.v1.BatchCreateInternalTransfersRequest.legs	covered	InternalTransfers.CreateBatch legs
+transfer.v1.BatchCreateInternalTransfersResponse.legs	covered	models.InternalTransferBatchResult.Legs
+transfer.v1.BatchCreateInternalTransfersResponse.request_id	covered	models.InternalTransferBatchResult.RequestID
+transfer.v1.BatchCreateInternalTransfersResponse.status	covered	models.InternalTransferBatchResult.Status
+transfer.v1.CreateDustConversionRequest.idempotency_key	covered	DustConversions.Convert idempotencyKey
+transfer.v1.CreateDustConversionRequest.quote_id	covered	DustConversions.Convert quoteID
+transfer.v1.CreateDustConversionRequest.subaccount_id	covered	DustConversions.Convert account, subAccountID
+transfer.v1.CreateDustConversionResponse.conversion	covered	models.DustConversion
+transfer.v1.DustAssetPrice.as_of	covered	models.DustAssetPrice.AsOf
+transfer.v1.DustAssetPrice.asset_id	covered	models.DustAssetPrice.AssetID
+transfer.v1.DustAssetPrice.price_scale	covered	models.DustAssetPrice.PriceScale, Price
+transfer.v1.DustAssetPrice.price_ticks	covered	models.DustAssetPrice.PriceTicks, Price
+transfer.v1.DustBalance.amount_e18	covered	models.DustBalance.Amount
+transfer.v1.DustBalance.asset_id	covered	models.DustBalance.AssetID
+transfer.v1.DustBalance.eligibility	covered	models.DustBalance.Eligibility
+transfer.v1.DustBalance.usd_value_e18	covered	models.DustBalance.USDValue
+transfer.v1.DustConversion.completed_at	covered	models.DustConversion.CompletedAt
+transfer.v1.DustConversion.conversion_id	covered	models.DustConversion.ConversionID
+transfer.v1.DustConversion.created_at	covered	models.DustConversion.CreatedAt
+transfer.v1.DustConversion.fee_bps	covered	models.DustConversion.FeeBps
+transfer.v1.DustConversion.fee_e18	covered	models.DustConversion.Fee
+transfer.v1.DustConversion.payout_e18	covered	models.DustConversion.Payout
+transfer.v1.DustConversion.quote_id	covered	models.DustConversion.QuoteID
+transfer.v1.DustConversion.quoted_payout_e18	covered	models.DustConversion.QuotedPayout
+transfer.v1.DustConversion.refusal_code	covered	models.DustConversion.RefusalCode
+transfer.v1.DustConversion.sources	covered	models.DustConversion.Sources
+transfer.v1.DustConversion.state	covered	models.DustConversion.State
+transfer.v1.DustConversion.target_asset_id	covered	models.DustConversion.TargetAssetID
+transfer.v1.DustSource.amount_e18	covered	models.DustSource.Amount
+transfer.v1.DustSource.asset_id	covered	models.DustSource.AssetID
+transfer.v1.GetDustConversionRequest.conversion_id	covered	DustConversions.Get conversionID
+transfer.v1.GetDustConversionRequest.subaccount_id	covered	DustConversions.Get account, subAccountID
+transfer.v1.GetDustConversionResponse.conversion	covered	models.DustConversion
+transfer.v1.InternalTransferBatchLeg.amount_e18	covered	models.InternalTransferBatchLeg.Quantity, QuantityScale
+transfer.v1.InternalTransferBatchLeg.asset_id	covered	models.InternalTransferBatchLeg.AssetID
+transfer.v1.InternalTransferBatchLeg.destination_account_id	covered	models.InternalTransferBatchLeg.DestinationAccountID
+transfer.v1.InternalTransferBatchLeg.destination_smart_account_address	covered	models.InternalTransferBatchLeg.DestinationSmartAccountAddress
+transfer.v1.InternalTransferBatchLeg.destination_subaccount_id	covered	models.InternalTransferBatchLeg.DestinationSubaccountID
+transfer.v1.InternalTransferBatchLeg.subaccount_id	covered	models.InternalTransferBatchLeg.Account, SubAccountID
+transfer.v1.InternalTransferBatchLegResult.credited_at_ts_ns	covered	models.InternalTransferBatchLegResult.CreditedTsNs
+transfer.v1.InternalTransferBatchLegResult.amount_e18	covered	models.InternalTransferBatchLegResult.Quantity
+transfer.v1.InternalTransferBatchLegResult.asset_code	covered	models.InternalTransferBatchLegResult.AssetCode
+transfer.v1.InternalTransferBatchLegResult.asset_id	covered	models.InternalTransferBatchLegResult.AssetID
+transfer.v1.InternalTransferBatchLegResult.destination	covered	models.InternalTransferBatchLegResult.Destination
+transfer.v1.InternalTransferBatchLegResult.error_code	covered	models.InternalTransferBatchLegResult.ErrorCode
+transfer.v1.InternalTransferBatchLegResult.error_message	covered	models.InternalTransferBatchLegResult.ErrorMessage
+transfer.v1.InternalTransferBatchLegResult.flow_id	covered	models.InternalTransferBatchLegResult.FlowID
+transfer.v1.InternalTransferBatchLegResult.leg_index	covered	models.InternalTransferBatchLegResult.LegIndex
+transfer.v1.InternalTransferBatchLegResult.status	covered	models.InternalTransferBatchLegResult.Status
+transfer.v1.InternalTransferBatchLegResult.transfer_id	covered	models.InternalTransferBatchLegResult.TransferID
+transfer.v1.ListDustBalancesRequest.subaccount_id	covered	DustConversions.ListBalances account, subAccountID
+transfer.v1.ListDustBalancesRequest.target_asset_id	covered	DustConversions.ListBalances targetAssetID
+transfer.v1.ListDustBalancesResponse.balances	covered	models.DustBalances.Balances
+transfer.v1.ListDustBalancesResponse.fee_bps	covered	models.DustBalances.FeeBps
+transfer.v1.ListDustBalancesResponse.gross_usd_e18	covered	models.DustBalances.GrossUSD
+transfer.v1.ListDustBalancesResponse.payout_e18	covered	models.DustBalances.Payout
+transfer.v1.ListDustBalancesResponse.target_asset_id	covered	models.DustBalances.TargetAssetID
+transfer.v1.ListDustBalancesResponse.target_available	covered	models.DustBalances.TargetAvailable
+transfer.v1.ListDustBalancesResponse.targets	covered	models.DustBalances.Targets
+transfer.v1.ListDustConversionsRequest.limit	covered	ListDustConversionsOptions.Limit
+transfer.v1.ListDustConversionsRequest.page_token	covered	ListDustConversionsOptions.PageToken
+transfer.v1.ListDustConversionsRequest.subaccount_id	covered	ListDustConversionsOptions.Account, SubAccountID
+transfer.v1.ListDustConversionsResponse.conversions	covered	models.DustConversionsList.Conversions
+transfer.v1.ListDustConversionsResponse.next_page_token	covered	models.DustConversionsList.NextPageToken
+transfer.v1.QuoteDustConversionRequest.subaccount_id	covered	DustConversions.Quote account, subAccountID
+transfer.v1.QuoteDustConversionRequest.target_asset_id	covered	DustConversions.Quote targetAssetID
+transfer.v1.QuoteDustConversionResponse.balances	covered	models.DustQuote.Balances
+transfer.v1.QuoteDustConversionResponse.expires_at	covered	models.DustQuote.ExpiresAt
+transfer.v1.QuoteDustConversionResponse.fee_bps	covered	models.DustQuote.FeeBps
+transfer.v1.QuoteDustConversionResponse.gross_usd_e18	covered	models.DustQuote.GrossUSD
+transfer.v1.QuoteDustConversionResponse.payout_e18	covered	models.DustQuote.Payout
+transfer.v1.QuoteDustConversionResponse.prices	covered	models.DustQuote.Prices
+transfer.v1.QuoteDustConversionResponse.quote_id	covered	models.DustQuote.QuoteID
+transfer.v1.QuoteDustConversionResponse.target_asset_id	covered	models.DustQuote.TargetAssetID
+transfer.v1.ResolvedDestination.root_account_public_id	covered	models.ResolvedDestination.RootAccountPublicID
+transfer.v1.ResolvedDestination.smart_account_address	covered	models.ResolvedDestination.SmartAccountAddress
+transfer.v1.ResolvedDestination.subaccount_public_id	covered	models.ResolvedDestination.SubaccountPublicID
+ledger.read.v1.ListStatementExportsResponse.in_progress_exports	covered	models.StatementExportsList.InProgressExports
+ledger.read.v1.ListStatementExportsResponse.max_in_progress_exports	covered	models.StatementExportsList.MaxInProgressExports
+ledger.read.v1.CancelStatementExportRequest.export_id	covered	Statements.CancelExport exportID
+ledger.read.v1.CancelStatementExportResponse.export	covered	models.StatementExport
+ledger.read.v1.GetStatementExportDownloadUrlRequest.export_id	covered	Statements.GetExportDownloadURL exportID
+ledger.read.v1.GetStatementExportDownloadUrlResponse.url	covered	models.StatementExportDownloadURL.URL
+ledger.read.v1.GetStatementExportDownloadUrlResponse.expires_at	covered	models.StatementExportDownloadURL.ExpiresAt
+ledger.read.v1.GetStatementExportDownloadUrlResponse.filename	covered	models.StatementExportDownloadURL.Filename
+transfer.v1.GetInternalTransferBatchRequest.request_id	covered	InternalTransfers.GetBatch requestID
+transfer.v1.GetInternalTransferBatchRequest.idempotency_key	omitted	reading a batch by the key CreateBatch sent is not wrapped: GetBatch reads it by request ID. Sending the same key and legs to CreateBatch again recovers the batch's stored outcome only while the caller may still move funds from every source account of the batch; a read by key needs instead the read permission on every source account
+transfer.v1.GetInternalTransferBatchResponse.request_id	covered	models.InternalTransferBatchResult.RequestID
+transfer.v1.GetInternalTransferBatchResponse.status	covered	models.InternalTransferBatchResult.Status
+transfer.v1.GetInternalTransferBatchResponse.legs	covered	models.InternalTransferBatchResult.Legs
+transfer.v1.AbandonInternalTransferBatchRequest.idempotency_key	covered	InternalTransfers.AbandonBatch idempotencyKey
+transfer.v1.AbandonInternalTransferBatchResponse.request_id	covered	models.InternalTransferBatchResult.RequestID
+transfer.v1.AbandonInternalTransferBatchResponse.status	covered	models.InternalTransferBatchResult.Status
+transfer.v1.AbandonInternalTransferBatchResponse.legs	covered	models.InternalTransferBatchResult.Legs
+orders.v1.ErrorDetail.price_band_limit_ticks	covered	models.OrderErrorDetail.PriceBandLimit
+auth.v1.AuthErrorDetail.timestamp_window	covered	errors.TimestampSkewError.Window
+auth.v1.ListAccountActivityRequest.limit	covered	models.ListAccountActivityOptions.Limit
+auth.v1.ListAccountActivityRequest.page_token	covered	models.ListAccountActivityOptions.PageToken
+auth.v1.ListAccountActivityRequest.subaccount_ids	covered	models.ListAccountActivityOptions.SubAccountIDs
+auth.v1.ListAccountActivityRequest.include_main_account	covered	models.ListAccountActivityOptions.IncludeMainAccount
+auth.v1.ListAccountActivityRequest.entity_kinds	covered	models.ListAccountActivityOptions.EntityKinds
+auth.v1.ListAccountActivityRequest.event_actions	covered	models.ListAccountActivityOptions.EventActions
+auth.v1.ListAccountActivityRequest.sources	covered	models.ListAccountActivityOptions.Sources
+auth.v1.ListAccountActivityRequest.api_key_id	covered	models.ListAccountActivityOptions.APIKeyID
+auth.v1.ListAccountActivityRequest.start_time	covered	models.ListAccountActivityOptions.StartTime
+auth.v1.ListAccountActivityRequest.end_time	covered	models.ListAccountActivityOptions.EndTime
+auth.v1.ListAccountActivityResponse.events	covered	models.SubAccountActivityList.Events
+auth.v1.ListAccountActivityResponse.next_page_token	covered	models.SubAccountActivityList.NextPageToken
+auth.v1.ActivityEvent.created_at	covered	models.SubAccountActivityEvent.CreatedAt, TsMs
+auth.v1.ActivityEvent.entity_kind	covered	models.SubAccountActivityEvent.EventType
+auth.v1.ActivityEvent.event_action	covered	models.SubAccountActivityEvent.EventType
+auth.v1.ActivityEvent.source	covered	models.SubAccountActivityEvent.Source
+auth.v1.ActivityEvent.ip	covered	models.SubAccountActivityEvent.IP
+auth.v1.ActivityEvent.user_agent	covered	models.SubAccountActivityEvent.UserAgent
+auth.v1.ActivityEvent.subaccount_id	covered	models.SubAccountActivityEvent.SubaccountID
+auth.v1.ActivityEvent.actor	covered	models.SubAccountActivityEvent.Actor
+auth.v1.ActivityEvent.item	covered	models.SubAccountActivityEvent.Item
+auth.v1.ActivityEvent.details	covered	models.SubAccountActivityEvent.Details
+auth.v1.ActivityActor.kind	covered	models.SubAccountActivityActor.Kind
+auth.v1.ActivityActor.account_id	covered	models.SubAccountActivityActor.AccountID
+auth.v1.ActivityActor.username	covered	models.SubAccountActivityActor.Username
+auth.v1.ActivityActor.api_key_id	covered	models.SubAccountActivityActor.APIKeyID
+auth.v1.ActivityActor.api_key_kind	covered	models.SubAccountActivityActor.APIKeyKind
+auth.v1.ActivityActor.api_key_label	covered	models.SubAccountActivityActor.APIKeyLabel
+auth.v1.ActivityActor.system_reason	covered	models.SubAccountActivityActor.SystemReason
+auth.v1.ActivityItem.name	covered	models.ActivityItem.Name
+auth.v1.ActivityItem.account_id	covered	models.ActivityItem.Kind, ID (kind account_id)
+auth.v1.ActivityItem.subaccount_id	covered	models.ActivityItem.Kind, ID (kind subaccount_id)
+auth.v1.ActivityItem.invite_id	covered	models.ActivityItem.Kind, ID (kind invite_id)
+auth.v1.ActivityItem.subaccount_policy_id	covered	models.ActivityItem.Kind, ID (kind subaccount_policy_id)
+auth.v1.ActivityItem.api_policy_id	covered	models.ActivityItem.Kind, ID (kind api_policy_id)
+auth.v1.ActivityItem.api_key_id	covered	models.ActivityItem.Kind, ID (kind api_key_id)
+auth.v1.ActivityItem.mfa_factor_id	covered	models.ActivityItem.Kind, ID (kind mfa_factor_id)
+auth.v1.ActivityItem.address_book_entry_id	covered	models.ActivityItem.Kind, ID (kind address_book_entry_id)
+auth.v1.ActivityItem.broker_allowlist_change_id	covered	models.ActivityItem.Kind, ID (kind broker_allowlist_change_id)
+auth.v1.ActivityItem.connected_app_id	covered	models.ActivityItem.Kind, ID (kind connected_app_id)
+auth.v1.ActivityDetails.account	covered	models.ActivityDetails.Account
+auth.v1.ActivityDetails.session	covered	models.ActivityDetails.Session
+auth.v1.ActivityDetails.api_key	covered	models.ActivityDetails.APIKey
+auth.v1.ActivityDetails.policy	covered	models.ActivityDetails.Policy
+auth.v1.ActivityDetails.subaccount	covered	models.ActivityDetails.Subaccount
+auth.v1.ActivityDetails.member	covered	models.ActivityDetails.Member
+auth.v1.ActivityDetails.invite	covered	models.ActivityDetails.Invite
+auth.v1.ActivityDetails.destination	covered	models.ActivityDetails.Destination
+auth.v1.ActivityDetails.broker_allowlist	covered	models.ActivityDetails.BrokerAllowlist
+auth.v1.ActivityDetails.security	covered	models.ActivityDetails.Security
+auth.v1.ActivityTextChange.from	covered	models.ActivityChange.From
+auth.v1.ActivityTextChange.to	covered	models.ActivityChange.To
+auth.v1.ActivityBoolChange.from	covered	models.ActivityChange.From
+auth.v1.ActivityBoolChange.to	covered	models.ActivityChange.To
+auth.v1.ActivityUintChange.from	covered	models.ActivityChange.From
+auth.v1.ActivityUintChange.to	covered	models.ActivityChange.To
+auth.v1.ActivityTimeChange.from	covered	models.ActivityChange.From
+auth.v1.ActivityTimeChange.to	covered	models.ActivityChange.To
+auth.v1.ActivityIdChange.from_id	covered	models.ActivityChange.From
+auth.v1.ActivityIdChange.to_id	covered	models.ActivityChange.To
+auth.v1.ActivityActionsChange.added	covered	models.ActivityListChange.Added
+auth.v1.ActivityActionsChange.removed	covered	models.ActivityListChange.Removed
+auth.v1.ActivityListChange.added	covered	models.ActivityListChange.Added
+auth.v1.ActivityListChange.removed	covered	models.ActivityListChange.Removed
+auth.v1.ActivityIdListChange.added_ids	covered	models.ActivityListChange.Added
+auth.v1.ActivityIdListChange.removed_ids	covered	models.ActivityListChange.Removed
+auth.v1.ActivityApiKeyStatusChange.from	covered	models.ActivityChange.From
+auth.v1.ActivityApiKeyStatusChange.to	covered	models.ActivityChange.To
+auth.v1.ActivityApiKeyPurposeChange.from	covered	models.ActivityChange.From
+auth.v1.ActivityApiKeyPurposeChange.to	covered	models.ActivityChange.To
+auth.v1.ActivitySubaccountStatusChange.from	covered	models.ActivityChange.From
+auth.v1.ActivitySubaccountStatusChange.to	covered	models.ActivityChange.To
+auth.v1.ActivitySubaccountRoleChange.from	covered	models.ActivityChange.From
+auth.v1.ActivitySubaccountRoleChange.to	covered	models.ActivityChange.To
+auth.v1.ActivityBrokerRoleChange.from	covered	models.ActivityChange.From
+auth.v1.ActivityBrokerRoleChange.to	covered	models.ActivityChange.To
+auth.v1.ActivityInviteStatusChange.from	covered	models.ActivityChange.From
+auth.v1.ActivityInviteStatusChange.to	covered	models.ActivityChange.To
+auth.v1.ActivityAccountDetails.username	covered	models.ActivityAccountDetails.Username
+auth.v1.ActivityAccountDetails.generated_username	covered	models.ActivityAccountDetails.GeneratedUsername
+auth.v1.ActivitySessionDetails.method	covered	models.ActivitySessionDetails.Method
+auth.v1.ActivitySessionDetails.wallet_address	covered	models.ActivitySessionDetails.WalletAddress
+auth.v1.ActivitySessionDetails.failure	covered	models.ActivitySessionDetails.Failure
+auth.v1.ActivitySessionDetails.scopes	covered	models.ActivitySessionDetails.Scopes
+auth.v1.ActivitySessionDetails.elevated_action	covered	models.ActivitySessionDetails.ElevatedAction
+auth.v1.ActivityApiKeyDetails.label	covered	models.ActivityAPIKeyDetails.Label
+auth.v1.ActivityApiKeyDetails.status	covered	models.ActivityAPIKeyDetails.Status
+auth.v1.ActivityApiKeyDetails.purpose	covered	models.ActivityAPIKeyDetails.Purpose
+auth.v1.ActivityApiKeyDetails.icon	covered	models.ActivityAPIKeyDetails.Icon
+auth.v1.ActivityApiKeyDetails.color	covered	models.ActivityAPIKeyDetails.Color
+auth.v1.ActivityApiKeyDetails.ip_allowlist	covered	models.ActivityAPIKeyDetails.IPAllowlist
+auth.v1.ActivityApiKeyDetails.expires_at	covered	models.ActivityAPIKeyDetails.ExpiresAt
+auth.v1.ActivityApiKeyDetails.api_policy_id	covered	models.ActivityAPIKeyDetails.APIPolicyID
+auth.v1.ActivityApiKeyDetails.strategy_bot_id	covered	models.ActivityAPIKeyDetails.StrategyBotID
+auth.v1.ActivityPolicyDetails.name	covered	models.ActivityPolicyDetails.Name
+auth.v1.ActivityPolicyDetails.description	covered	models.ActivityPolicyDetails.Description
+auth.v1.ActivityPolicyDetails.actions	covered	models.ActivityPolicyDetails.Actions
+auth.v1.ActivityPolicyDetails.all_spot_markets	covered	models.ActivityPolicyDetails.AllSpotMarkets
+auth.v1.ActivityPolicyDetails.max_order_notional	covered	models.ActivityPolicyDetails.MaxOrderNotional
+auth.v1.ActivityPolicyDetails.max_open_orders	covered	models.ActivityPolicyDetails.MaxOpenOrders
+auth.v1.ActivityPolicyDetails.trading_halted	covered	models.ActivityPolicyDetails.TradingHalted
+auth.v1.ActivityPolicyDetails.locked	covered	models.ActivityPolicyDetails.Locked
+auth.v1.ActivityPolicyDetails.review_at	covered	models.ActivityPolicyDetails.ReviewAt
+auth.v1.ActivityPolicyDetails.expires_at	covered	models.ActivityPolicyDetails.ExpiresAt
+auth.v1.ActivityPolicyDetails.assistant_preset	covered	models.ActivityPolicyDetails.AssistantPreset
+auth.v1.ActivityPolicyDetails.source_template_id	covered	models.ActivityPolicyDetails.SourceTemplateID
+auth.v1.ActivityPolicyDetails.source_template_revision	covered	models.ActivityPolicyDetails.SourceTemplateRevision
+auth.v1.ActivityPolicyDetails.subaccount_policy_id	covered	models.ActivityPolicyDetails.SubaccountPolicyID
+auth.v1.ActivityPolicyDetails.strategy_bot_id	covered	models.ActivityPolicyDetails.StrategyBotID
+auth.v1.ActivitySubaccountDetails.label	covered	models.ActivitySubaccountDetails.Label
+auth.v1.ActivitySubaccountDetails.status	covered	models.ActivitySubaccountDetails.Status
+auth.v1.ActivitySubaccountDetails.icon	covered	models.ActivitySubaccountDetails.Icon
+auth.v1.ActivitySubaccountDetails.color	covered	models.ActivitySubaccountDetails.Color
+auth.v1.ActivitySubaccountDetails.require_member_mfa	covered	models.ActivitySubaccountDetails.RequireMemberMFA
+auth.v1.ActivityMemberDetails.role	covered	models.ActivityMemberDetails.Role
+auth.v1.ActivityMemberDetails.broker_role	covered	models.ActivityMemberDetails.BrokerRole
+auth.v1.ActivityMemberDetails.ownership_transfer	covered	models.ActivityMemberDetails.OwnershipTransfer
+auth.v1.ActivityInviteDetails.grantee_account_id	covered	models.ActivityInviteDetails.GranteeAccountID
+auth.v1.ActivityInviteDetails.role	covered	models.ActivityInviteDetails.Role
+auth.v1.ActivityInviteDetails.broker_role	covered	models.ActivityInviteDetails.BrokerRole
+auth.v1.ActivityInviteDetails.status	covered	models.ActivityInviteDetails.Status
+auth.v1.ActivityDestinationDetails.label	covered	models.ActivityDestinationDetails.Label
+auth.v1.ActivityDestinationDetails.note_changed	covered	models.ActivityDestinationDetails.NoteChanged
+auth.v1.ActivityDestinationDetails.tag_ids	covered	models.ActivityDestinationDetails.TagIDs
+auth.v1.ActivityBrokerAllowlistDetails.action	covered	models.ActivityBrokerAllowlistDetails.Action
+auth.v1.ActivityBrokerAllowlistDetails.destination	covered	models.ActivityBrokerAllowlistDetails.Destination
+auth.v1.ActivityBrokerAllowlistDetails.destination_chain_id	covered	models.ActivityBrokerAllowlistDetails.DestinationChainID
+auth.v1.ActivityBrokerAllowlistDetails.label	covered	models.ActivityBrokerAllowlistDetails.Label
+auth.v1.ActivitySecurityDetails.factor_type	covered	models.ActivitySecurityDetails.FactorType
+auth.v1.ActivitySecurityDetails.label	covered	models.ActivitySecurityDetails.Label
+auth.v1.ActivitySecurityDetails.challenge_purpose	covered	models.ActivitySecurityDetails.ChallengePurpose
+auth.v1.ActivitySecurityDetails.recovery_codes_rotated	covered	models.ActivitySecurityDetails.RecoveryCodesRotated
+ledger.read.v1.AssetBalance.asset_id	covered	models.AssetBalance.AssetID
+ledger.read.v1.AssetBalance.available	covered	models.AssetBalance.Available
+ledger.read.v1.AssetBalance.funding	covered	models.AssetBalance.Funding
+ledger.read.v1.AssetBalance.funding_revision	covered	models.AssetBalance.FundingRevision
+ledger.read.v1.AssetBalance.reserved	covered	models.AssetBalance.Reserved
+ledger.read.v1.AssetBalance.trading	covered	models.AssetBalance.Trading
+ledger.read.v1.GetBalancesResponse.balances	covered	models.BalancesList.Balances
+ledger.read.v1.GetBalancesResponse.trading_applied_through_ts_ns	covered	models.BalancesList.TradingAppliedThroughTsNs
+ledger.read.v1.GetBalancesResponse.trading_epoch	covered	models.BalancesList.TradingEpoch
+ledger.read.v1.GetBalancesResponse.trading_sequence	covered	models.BalancesList.TradingSequence
+ledger.read.v1.TransferRow.account_code	covered	models.LedgerTransfer.AccountCode
+ledger.read.v1.TransferRow.amount_e18	covered	models.LedgerTransfer.Amount
+ledger.read.v1.TransferRow.asset_id	covered	models.LedgerTransfer.AssetID
+ledger.read.v1.TransferRow.balance_after_e18	covered	models.LedgerTransfer.BalanceAfter
+ledger.read.v1.TransferRow.destination	covered	models.LedgerTransfer.Destination
+ledger.read.v1.TransferRow.flow_id	covered	models.LedgerTransfer.TxID
+ledger.read.v1.TransferRow.is_debit	covered	models.LedgerTransfer.IsDebit
+ledger.read.v1.TransferRow.link_id	covered	models.LedgerTransfer.LinkID
+ledger.read.v1.TransferRow.source	covered	models.LedgerTransfer.Source
+ledger.read.v1.TransferRow.transfer_code	covered	models.LedgerTransfer.TransferType
+ledger.read.v1.TransferRow.transfer_id	covered	models.LedgerTransfer.TransferID
+ledger.read.v1.TransferRow.ts_ns	covered	models.LedgerTransfer.TsNs
+ledger.read.v1.TransferRow.ts_us	covered	models.LedgerTransfer.Timestamp
+pnl.v1.DailyProfitAndLoss.day	covered	models.DailyProfitAndLoss.Day
+pnl.v1.DailyProfitAndLoss.end_equity_usd	covered	models.DailyProfitAndLoss.EndEquityUSD
+pnl.v1.DailyProfitAndLoss.fees_usd	covered	models.DailyProfitAndLoss.FeesUSD
+pnl.v1.DailyProfitAndLoss.net_flow_usd	covered	models.DailyProfitAndLoss.NetFlowUSD
+pnl.v1.DailyProfitAndLoss.notices	covered	models.DailyProfitAndLoss.Notices
+pnl.v1.DailyProfitAndLoss.pnl_usd	covered	models.DailyProfitAndLoss.PnLUSD
+pnl.v1.DailyProfitAndLoss.realized_pnl_usd	covered	models.DailyProfitAndLoss.RealizedPnLUSD
+pnl.v1.DailyProfitAndLoss.start_equity_usd	covered	models.DailyProfitAndLoss.StartEquityUSD
+pnl.v1.DailyProfitAndLoss.trade_count	covered	models.DailyProfitAndLoss.TradeCount
+pnl.v1.DailyProfitAndLoss.unrealized_pnl_at_close_usd	covered	models.DailyProfitAndLoss.UnrealizedPnLAtCloseUSD
+pnl.v1.DailyProfitAndLoss.volume_usd	covered	models.DailyProfitAndLoss.VolumeUSD
+pnl.v1.GetProfitAndLossRequest.product	covered	ProfitAndLossParams.Product
+pnl.v1.GetProfitAndLossRequest.subaccount_id	covered	ProfitAndLossParams.Account, SubAccountID
+pnl.v1.GetProfitAndLossRequest.symbol_id	covered	ProfitAndLossParams.Symbol, SymbolID
+pnl.v1.GetProfitAndLossRequest.window	covered	ProfitAndLossParams.Window
+pnl.v1.GetProfitAndLossResponse.as_of	covered	models.ProfitAndLoss.AsOf
+pnl.v1.GetProfitAndLossResponse.fees_usd	covered	models.ProfitAndLoss.FeesUSD
+pnl.v1.GetProfitAndLossResponse.holdings	covered	models.ProfitAndLoss.Holdings
+pnl.v1.GetProfitAndLossResponse.mark_time	covered	models.ProfitAndLoss.MarkTime
+pnl.v1.GetProfitAndLossResponse.markets	covered	models.ProfitAndLoss.Markets
+pnl.v1.GetProfitAndLossResponse.notices	covered	models.ProfitAndLoss.Notices
+pnl.v1.GetProfitAndLossResponse.pnl_usd	covered	models.ProfitAndLoss.PnLUSD
+pnl.v1.GetProfitAndLossResponse.products	covered	models.ProfitAndLoss.Products
+pnl.v1.GetProfitAndLossResponse.realized_pnl_usd	covered	models.ProfitAndLoss.RealizedPnLUSD
+pnl.v1.GetProfitAndLossResponse.unrealized_pnl_change_usd	covered	models.ProfitAndLoss.UnrealizedPnLChangeUSD
+pnl.v1.GetProfitAndLossResponse.unrealized_pnl_usd	covered	models.ProfitAndLoss.UnrealizedPnLUSD
+pnl.v1.GetProfitAndLossResponse.volume_usd	covered	models.ProfitAndLoss.VolumeUSD
+pnl.v1.GetProfitAndLossResponse.window_start	covered	models.ProfitAndLoss.WindowStart
+pnl.v1.GetTradingStatisticsRequest.product	covered	ProfitAndLossParams.Product
+pnl.v1.GetTradingStatisticsRequest.subaccount_id	covered	ProfitAndLossParams.Account, SubAccountID
+pnl.v1.GetTradingStatisticsRequest.symbol_id	covered	ProfitAndLossParams.Symbol, SymbolID
+pnl.v1.GetTradingStatisticsRequest.window	covered	ProfitAndLossParams.Window
+pnl.v1.GetTradingStatisticsResponse.as_of	covered	models.TradingStatistics.AsOf
+pnl.v1.GetTradingStatisticsResponse.fees_usd	covered	models.TradingStatistics.FeesUSD
+pnl.v1.GetTradingStatisticsResponse.max_drawdown_pct	covered	models.TradingStatistics.MaxDrawdownPct
+pnl.v1.GetTradingStatisticsResponse.notices	covered	models.TradingStatistics.Notices
+pnl.v1.GetTradingStatisticsResponse.realized_pnl_usd	covered	models.TradingStatistics.RealizedPnLUSD
+pnl.v1.GetTradingStatisticsResponse.return_days	covered	models.TradingStatistics.ReturnDays
+pnl.v1.GetTradingStatisticsResponse.return_pct	covered	models.TradingStatistics.ReturnPct
+pnl.v1.GetTradingStatisticsResponse.sharpe	covered	models.TradingStatistics.Sharpe
+pnl.v1.GetTradingStatisticsResponse.trade_count	covered	models.TradingStatistics.TradeCount
+pnl.v1.GetTradingStatisticsResponse.volume_usd	covered	models.TradingStatistics.VolumeUSD
+pnl.v1.GetTradingStatisticsResponse.window_start	covered	models.TradingStatistics.WindowStart
+pnl.v1.HoldingProfitAndLoss.asset_id	covered	models.HoldingProfitAndLoss.AssetID
+pnl.v1.HoldingProfitAndLoss.cost_usd	covered	models.HoldingProfitAndLoss.CostUSD
+pnl.v1.HoldingProfitAndLoss.entry_price_usd	covered	models.HoldingProfitAndLoss.EntryPriceUSD
+pnl.v1.HoldingProfitAndLoss.mark_price_usd	covered	models.HoldingProfitAndLoss.MarkPriceUSD
+pnl.v1.HoldingProfitAndLoss.position_quantity	covered	models.HoldingProfitAndLoss.PositionQuantity
+pnl.v1.HoldingProfitAndLoss.unrealized_pnl_usd	covered	models.HoldingProfitAndLoss.UnrealizedPnLUSD
+pnl.v1.HoldingProfitAndLoss.untracked_quantity	covered	models.HoldingProfitAndLoss.UntrackedQuantity
+pnl.v1.ListDailyProfitAndLossRequest.end_time	covered	ListDailyProfitAndLossParams.EndTime
+pnl.v1.ListDailyProfitAndLossRequest.limit	covered	ListDailyProfitAndLossParams.Limit
+pnl.v1.ListDailyProfitAndLossRequest.page_token	covered	ListDailyProfitAndLossParams.PageToken
+pnl.v1.ListDailyProfitAndLossRequest.start_time	covered	ListDailyProfitAndLossParams.StartTime
+pnl.v1.ListDailyProfitAndLossRequest.subaccount_id	covered	ListDailyProfitAndLossParams.Account, SubAccountID
+pnl.v1.ListDailyProfitAndLossResponse.as_of	covered	models.DailyProfitAndLossList.AsOf
+pnl.v1.ListDailyProfitAndLossResponse.days	covered	models.DailyProfitAndLossList.Days
+pnl.v1.ListDailyProfitAndLossResponse.next_page_token	covered	models.DailyProfitAndLossList.NextPageToken
+pnl.v1.MarketProfitAndLoss.fees_usd	covered	models.MarketProfitAndLoss.FeesUSD
+pnl.v1.MarketProfitAndLoss.product	covered	models.MarketProfitAndLoss.Product
+pnl.v1.MarketProfitAndLoss.realized_pnl_usd	covered	models.MarketProfitAndLoss.RealizedPnLUSD
+pnl.v1.MarketProfitAndLoss.symbol_id	covered	models.MarketProfitAndLoss.SymbolID
+pnl.v1.MarketProfitAndLoss.trade_count	covered	models.MarketProfitAndLoss.TradeCount
+pnl.v1.MarketProfitAndLoss.volume_usd	covered	models.MarketProfitAndLoss.VolumeUSD
+pnl.v1.ProductProfitAndLoss.fees_usd	covered	models.ProductProfitAndLoss.FeesUSD
+pnl.v1.ProductProfitAndLoss.product	covered	models.ProductProfitAndLoss.Product
+pnl.v1.ProductProfitAndLoss.realized_pnl_usd	covered	models.ProductProfitAndLoss.RealizedPnLUSD
+pnl.v1.ProductProfitAndLoss.volume_usd	covered	models.ProductProfitAndLoss.VolumeUSD
+triggers.v1.CancelAllTriggersRequest.dry_run	covered	CancelAllTriggersParams.DryRun
+triggers.v1.CancelAllTriggersRequest.request_id	covered	CancelAllTriggersParams.RequestID
+triggers.v1.CancelAllTriggersRequest.side	covered	CancelAllTriggersParams.Side
+triggers.v1.CancelAllTriggersRequest.subaccount_id	covered	CancelAllTriggersParams.SubAccountID
+triggers.v1.CancelAllTriggersRequest.symbol_ids	covered	CancelAllTriggersParams.Symbol, Symbols, SymbolIDs
+triggers.v1.CancelAllTriggersRequest.trigger_types	covered	CancelAllTriggersParams.TriggerTypes
+triggers.v1.CancelAllTriggersResponse.matched_triggers	covered	models.CancelAllTriggersResult.MatchedTriggers
+triggers.v1.CancelAllTriggersResponse.status	covered	models.CancelAllTriggersResult.Status
+triggers.v1.CancelAllTriggersResponse.ts	covered	models.CancelAllTriggersResult.TsNs
+triggers.v1.CancelAllTriggersResponse.ts_ns	covered	models.CancelAllTriggersResult.TsNs
+marketdata.v1.GetIndexPriceCandlesRequest.symbol_id	covered	MarketData.GetIndexPriceCandles symbol, symbolID
+marketdata.v1.GetIndexPriceCandlesRequest.timeframe	covered	MarketData.GetIndexPriceCandles timeframe
+marketdata.v1.GetIndexPriceCandlesRequest.limit	covered	MarketData.GetIndexPriceCandles limit
+marketdata.v1.GetIndexPriceCandlesRequest.start_time	covered	MarketData.GetIndexPriceCandles start
+marketdata.v1.GetIndexPriceCandlesRequest.end_time	covered	MarketData.GetIndexPriceCandles end
+marketdata.v1.GetIndexPriceCandlesRequest.page_token	covered	MarketData.GetIndexPriceCandles pageToken
+marketdata.v1.GetIndexPriceCandlesResponse.symbol_id	covered	models.IndexPriceCandlesResult.SymbolID
+marketdata.v1.GetIndexPriceCandlesResponse.timeframe	covered	models.IndexPriceCandlesResult.Timeframe
+marketdata.v1.GetIndexPriceCandlesResponse.ts_sec	covered	models.IndexPriceCandle.TsSec
+marketdata.v1.GetIndexPriceCandlesResponse.open	covered	models.IndexPriceCandle.Open
+marketdata.v1.GetIndexPriceCandlesResponse.high	covered	models.IndexPriceCandle.High
+marketdata.v1.GetIndexPriceCandlesResponse.low	covered	models.IndexPriceCandle.Low
+marketdata.v1.GetIndexPriceCandlesResponse.close	covered	models.IndexPriceCandle.Close
+marketdata.v1.GetIndexPriceCandlesResponse.source	covered	models.IndexPriceCandle.Source
+marketdata.v1.GetIndexPriceCandlesResponse.next_page_token	covered	models.IndexPriceCandlesResult.NextPageToken
